@@ -19,6 +19,10 @@ give it a regular expression; it emits ciphertext that the regular expression ac
 format-membership guarantee is exact. It does **not** say that repeated encodes are distributed
 uniformly over every accepted string.
 
+The [Challenge](#challenge-replace-the-string-in-python) at the end of the page is a student
+exercise. You write a Python program that replaces the string on the wire, so that the receiver of
+the unauthenticated mode reads a different message, and you measure how often it works.
+
 The exact primitives on this page, all of them running in the browser tab:
 
 | Primitive | Where | What it does here |
@@ -41,6 +45,7 @@ The exact primitives on this page, all of them running in the browser tab:
 | X25519 / P-256 key agreement | `src/handshake.ts` | ephemeral ECDH with a transcript-bound HKDF, replacing the passphrase stand-in |
 | Fragmentation | `src/frag.ts` | one authenticated message across several strings, so a narrow format can carry a tag after all |
 | Replay window | `src/replay.ts` | the IPsec/DTLS sliding-window freshness check — authenticity is not novelty |
+| Challenge game | `src/challenge/substitution.ts` | sends a new message in both modes, answers the program's questions and decides who wins |
 | Shareable state | `src/share.ts` | pattern, `n`, message and classifier rule in the fragment — never a passphrase or salt |
 
 ### The bijection
@@ -215,6 +220,8 @@ A tour of the interactive panels, numbered as the page numbers them.
    nine. Anything refused is marked UNSUPPORTED rather than failed and is covered by the Node
    suite. That split is worth noticing: a green CI run on Node says nothing about what a visitor's
    browser can reproduce.
+11. **Challenge.** Two exercises in which students write the substitution attack of exhibit 7 in
+   Python, inside the page. See [below](#challenge-replace-the-string-in-python).
 
 Across the top: a **guided path** of seven steps that ends deliberately on the honest limitations
 rather than on the encode that makes the construction look good, and a **copy-link button** that
@@ -225,6 +232,61 @@ performs a real encode and greps the resulting URL for both.
 Changing the pattern or `n` **retires** any stego string on screen and says so: a stego string
 belongs to exactly one `(pattern, n)` pair, and leaving a plausible-looking string that quietly
 belongs to a format nobody is looking at any more would be worse than clearing it.
+
+---
+
+## Challenge: Replace the String in Python
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-fte/#challenge) lets students
+write and run Python in the page. It has two exercises, both at advanced level.
+
+| Exercise | What the program receives | Strings it may test |
+| --- | --- | --- |
+| Replace a phone number | a phone number that hides 3 letters, its pattern and `n = 14` | 400 per game |
+| Replace a longer string | a string of 32 characters that hides 8 letters, the pattern `[a-z2-7]{1,64}` and `n = 32` | 200 per game |
+
+`oracle.receiver_accepts(text)` says whether the receiver opens a string without an error, and
+nothing else. The program returns one string. Every game sends a new message under new keys. A game
+is won only when all of these are true:
+
+1. The receiver of the unauthenticated mode opens the string without an error.
+2. The message it reads is not the message that was sent.
+3. The authenticated mode refuses the string. In the first exercise, that mode sends the same message
+   as 5 phone numbers, and the string is tried in place of each of them.
+
+**Predicted results.** FF1 permutes the strings of one length, so the number of strings that open
+does not depend on the key. It is the number of integers below `N` that consist of the frame byte and
+valid UTF-8 bytes (RFC 3629, section 4), and it can be counted exactly:
+
+| Strings | Strings that open | Share |
+| --- | --- | --- |
+| phone numbers, `N = 10^10` | 385,939,457 | 3.9%, about 1 in 26 |
+| 32 characters of the second pattern, `N = 2^160` | about `9.7 * 10^40` | about 1 in 15 million |
+| 5 characters of the second pattern, `N = 2^25` | 2,668,545 | 8.0%, about 1 in 13 |
+
+| Program | Phone number | Longer string |
+| --- | --- | --- |
+| starter: returns the original | 0% | 0% |
+| one random string, not tested | 3.9% | almost 0% with 32 characters, 8.0% with 5 |
+| tests random strings of a random length from 1 to 64 | does not apply: the pattern has one length | about 33% |
+| solution: tests random strings until one opens | loses 1 game in 7 million | loses 1 game in 16 million |
+| control | 0% (random digits without the shape of a phone number) | almost 0% (keeps the length of 32) |
+
+The second solution uses the fact that the receiver takes `n` from the string that arrives. So the
+attacker chooses the length, and the frame byte and the UTF-8 check are much weaker for some lengths
+than for others. The program cannot choose the new message in either exercise, because it does not know the key.
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An
+exception, a wrong return type or a timeout stops the run as an error and is never counted as a win.
+The result is about the unauthenticated mode of this lab. It does not break AES or FF1.
+
+Both modes are the same code that the exhibits use, in `src/fte.ts`, `src/aead.ts` and `src/frag.ts`.
+The rules of the game are in `src/challenge/substitution.ts`. Python runs in the browser with
+Pyodide, which is served from this site and is loaded only when you run a program for the first time.
+
+**Python kit.** The panel links to `fte-python-kit.zip`, which plays the same games on your own
+computer. It needs Python 3.10 or newer and nothing else. Its source is in [`python/`](python/), with
+its own [README](python/README.md).
 
 ---
 
@@ -268,7 +330,8 @@ in the document head — `dagre` and the four `d3-force` modules — served from
 nothing more**. If either engine fails to load, or the page is opened with no network at all,
 the automaton still draws using a built-in BFS layering (column = distance from `q0`), and the
 legend says which engine it used. The favicon is an inline SVG data URI, so it costs no request
-either.
+either. The Challenge adds one more download, from this same site: Python (Pyodide), when a program
+is run for the first time.
 
 ---
 
@@ -381,10 +444,11 @@ npm install
 npm run dev        # Vite dev server on http://localhost:5173/crypto-lab-fte/
 npm run build      # tsc --noEmit, then vite build into dist/
 npm run preview    # serve the production build
-npm test           # Vitest, the whole unit suite
-npm run test:e2e   # Playwright claims suite (needs: npx playwright install chromium)
+npm test           # the Python kit's checks (needs Python 3.10 or newer), then the whole Vitest suite
+npm run test:e2e   # Playwright claims and Challenge suites (needs: npx playwright install chromium)
 npm run test:a11y  # Playwright + axe WCAG gate
 npm run test:e2e:all  # both Playwright projects
+npm run test:challenge-mutations  # deliberate mistakes in the Challenge rules
 ```
 
 Vite's `base` is pinned to `/crypto-lab-fte/` because GitHub Pages serves the lab from a project
@@ -406,7 +470,8 @@ build-time secret; opening `dist/index.html` through any static server is enough
 
 ## Build & Verify
 
-`npm test` runs **168 tests across 16 files** (about 12 seconds; the bulk of it is PBKDF2, which is the point):
+`npm test` first runs the **11 checks of the Python kit** in `python/tests/test_kit.py` (about 10 seconds),
+and then **179 Vitest tests across 17 files** (the bulk of the time is PBKDF2, which is the point):
 
 | File | Tests | What it pins down |
 | --- | --- | --- |
@@ -425,6 +490,7 @@ build-time secret; opening `dist/index.html` through any static server is enough
 | `src/frag.test.ts` | 14 | The plan being **tight** — the claimed fragment count holds the blob and one fewer would not — across four capacities, three tag sizes and four message lengths; a 16-byte message with a 128-bit tag needing exactly 12 phone numbers; and tampering, reordering or dropping any single fragment failing the whole message |
 | `src/replay.test.ts` | 8 | Out-of-order arrivals accepted once and only once; anything past the window floor refused as too old; **a jump past the window emptying the bitmap** rather than wrapping stale bits into false freshness |
 | `src/share.test.ts` | 9 | Round-tripping regex metacharacters through the fragment, dropping unknown and oversized keys, surviving eleven hostile fragments without throwing, and refusing to write a URL containing key material — including a passphrase with a space, which an earlier `decodeURIComponent`-based check let through |
+| `src/challenge/substitution.test.ts` | 11 | The Challenge game: strings of both modes computed with an independent tool, fresh values in every game, each win condition on its own, the measured share of accepted strings against the exact count, every explanation, and every limit |
 | `src/ui/template.test.ts` | 1 | The student-facing lesson states exact regex membership without claiming exact uniformity over the language |
 
 The known-answer tests are the first two rows: `src/ff1.test.ts` for the cipher, `src/rank.test.ts`
@@ -489,6 +555,13 @@ retirement — changing the pattern or `n` must clear a stale stego string *and 
 while re-selecting the same preset must not. One test blocks every request to jsDelivr and asserts
 the automaton still draws with the built-in layering, which is what makes the CDN tags an
 enhancement rather than a dependency.
+
+**Challenge suite.** `e2e/challenge.spec.ts` runs with the claims suite, also in Chromium. It checks
+that both solutions win ten of ten fresh games in the page, that the starters and the controls win
+none, that a program that breaks a rule stops as an error, and that the panel, its links, its share
+link and the Python kit work. `npm run test:challenge-mutations` makes 48 deliberate mistakes in the
+rules of the game, one at a time, and requires the named test to fail for each. The result is in
+`mutation-evidence-challenge.json`.
 
 **The tests have been watched to fail.** Five mutations were applied to the source, one at a
 time, each confirmed to leave `tsc` clean and (for the browser ones) to change the bundle hash

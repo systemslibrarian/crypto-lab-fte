@@ -1,4 +1,6 @@
 import { defineConfig } from "vitest/config";
+import pyodideAssets from 'crypto-lab-hidden-bit/vite-pyodide';
+import pythonKit from 'crypto-lab-hidden-bit/vite-python-kit';
 
 /**
  * GitHub Pages serves this lab from a project subpath, so the base is pinned to
@@ -6,6 +8,12 @@ import { defineConfig } from "vitest/config";
  * `/crypto-lab-fte/` a `/foo` request 404s.
  */
 export default defineConfig({
+  build: { target: 'es2022' },
+  worker: { format: 'es' as const },
+  plugins: [
+    pyodideAssets(),
+    pythonKit({ directory: 'python', fileName: 'fte-python-kit.zip', prefix: 'fte-python-kit' }),
+  ],
   base: "/crypto-lab-fte/",
   server: {
     host: true,

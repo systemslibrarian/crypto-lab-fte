@@ -20,3 +20,4 @@ chad.md
 
 # Throwaway Playwright drivers used while checking the page in a real browser.
 .pw-*.mjs
+__pycache__/

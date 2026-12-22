@@ -1,0 +1,298 @@
+{
+  "recordedAt": "2026-12-22T09:29:25.594Z",
+  "testFile": "src/challenge/substitution.test.ts",
+  "sourceSha256": "b0a21a7434db61fe866148cda624e7f1787949e68f3596250fecdd7c93c9eea9",
+  "baselineArtifactSha256": "968ccad7e4370ae8ac6a04efb10f905dced4de0c245418c3e5053602d434da00",
+  "restoredArtifactSha256": "968ccad7e4370ae8ac6a04efb10f905dced4de0c245418c3e5053602d434da00",
+  "mutations": [
+    {
+      "name": "a refused string wins",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "18f2a648b36a9df604e82481cefcb8f000c51660a751533c44569e7860b08542",
+      "failedTest": "needs an accepted string, a different message and an authenticated refusal, each on its own"
+    },
+    {
+      "name": "the original message wins",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "8523722e6f542d787a8bff64872db2512f2934c010c9ba527c6d767ecd875547",
+      "failedTest": "needs an accepted string, a different message and an authenticated refusal, each on its own"
+    },
+    {
+      "name": "a string that both modes accept wins",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "7a93a6191b920b3ef3370edadfcc790b2832e9da0de66c047fdb6cc0cb8dd0d7",
+      "failedTest": "needs an accepted string, a different message and an authenticated refusal, each on its own"
+    },
+    {
+      "name": "strings are compared instead of messages",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "3b79ed0a32d93d85bd2c3bacda945aa2b161cfd4eab822d1ab781364770f0056",
+      "failedTest": "needs an accepted string, a different message and an authenticated refusal, each on its own"
+    },
+    {
+      "name": "the authenticated mode needs to refuse only one place",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "0cbaa2fe182aad618534510b321ebf7cdccfb43f9cb4f3baa5688d7f7aee5895",
+      "failedTest": "needs an accepted string, a different message and an authenticated refusal, each on its own"
+    },
+    {
+      "name": "the authenticated mode is asked about its own strings",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "da85e529e895b80dc9b62ee56463ffabca3d3b075e96db8d7b12639aafa9c643",
+      "failedTest": "needs an accepted string, a different message and an authenticated refusal, each on its own"
+    },
+    {
+      "name": "the message travels with a shorter tag",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "dcb44bc8af600c00962d77cd0cad066376d00cd48ed725c28bdfcd2bec1e7b27",
+      "failedTest": "sends the independently computed strings and reads every test string as the fixture says"
+    },
+    {
+      "name": "the fragments start at another counter",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "dcc31c4aa049d05daf343e485d03fb101dadae1371f84b7f9d3d64910287853d",
+      "failedTest": "sends the independently computed strings and reads every test string as the fixture says"
+    },
+    {
+      "name": "a missing frame byte is reported as bad text",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "cf19498bc425f5c6a6eaf2ddb77588c0827bcdd505bdb317936b8c392411c7e3",
+      "failedTest": "sends the independently computed strings and reads every test string as the fixture says"
+    },
+    {
+      "name": "a length with too few strings gets the wrong reason",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "9478be5af4bb20c3cb6d81f3fac818183e27a27c16aa0b20a6abed812f5b6487",
+      "failedTest": "sends the independently computed strings and reads every test string as the fixture says"
+    },
+    {
+      "name": "the phone numbers carry a shorter tag",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "73fde3ed17581f6eda57218d75c9ff23c95e225acc208eefc24ff02da1ae2d45",
+      "failedTest": "sends the independently computed strings and reads every test string as the fixture says"
+    },
+    {
+      "name": "the receiver opens strings with another salt",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "83a05c7e689e9ce7c93e9ab7f80c85aea0f31c8753467691c934265735bfc651",
+      "failedTest": "sends the independently computed strings and reads every test string as the fixture says"
+    },
+    {
+      "name": "a string outside the pattern gets the wrong reason",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "1de04139f08ea77a4e5bc55c00006ba5dc6ced04db6abc4a051cc752bb96c81d",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "every game sends the same string",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "d032ebe91937e08d261f033fb9aeb60e837a698b4c733795316cc67e7f056b49",
+      "failedTest": "draws a new passphrase, salt, message and root key for every game"
+    },
+    {
+      "name": "every game has the same passphrase",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "2b065570b266aef8c6b8df1bbfc1b6481b769f004db2948c3bcd9ef79be9e735",
+      "failedTest": "draws a new passphrase, salt, message and root key for every game"
+    },
+    {
+      "name": "every game has the same salt",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "cf6d4a62ff8333e9da192af2b00f87b73557f0ad3dd38eb2498184e96acd0101",
+      "failedTest": "draws a new passphrase, salt, message and root key for every game"
+    },
+    {
+      "name": "every game has the same message",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "363d65be7ff94a6b65e88c1334f555cf22de3469b129edd58c8c89ee7f1123e8",
+      "failedTest": "draws a new passphrase, salt, message and root key for every game"
+    },
+    {
+      "name": "every game has the same root key",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "69e1556f2ca2cb9c3d9b752a66e6281e39dbea70032b076206287e1c90c4e79c",
+      "failedTest": "draws a new passphrase, salt, message and root key for every game"
+    },
+    {
+      "name": "the message has the wrong length",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "639e238f0dd1c4e8a5de660e9463355049623ea5f74dba97479f933a07b59e6c",
+      "failedTest": "draws a new passphrase, salt, message and root key for every game"
+    },
+    {
+      "name": "info() gives the message away",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "e30f9d6516637164800dfec50942b44e6321f3688802fa06e5bb74610d17cde0",
+      "failedTest": "pins the limits, the formats and what info() discloses"
+    },
+    {
+      "name": "info() withholds the pattern",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "0654caabe683ac1817e39eaba0398a9a0e320a9ad66fe96379848db98a67de57",
+      "failedTest": "pins the limits, the formats and what info() discloses"
+    },
+    {
+      "name": "info() names another length",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "85aeb3d877bf4dad50e6118298e81ec3e5fad5a5bf9ab690a7e5364fbd4bd5e3",
+      "failedTest": "pins the limits, the formats and what info() discloses"
+    },
+    {
+      "name": "info() shows a string of the authenticated mode",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "b3731bfc6aebd1c6f5ea5fdae68546d1834ad7a2d6eb54bcc2de230fc6dcac1f",
+      "failedTest": "pins the limits, the formats and what info() discloses"
+    },
+    {
+      "name": "the message in the phone number is shorter than the page says",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "d2fb46472d4a06c4f8d26f9d885f50195f4ce1cb53b57a4efe180df741cb0bb8",
+      "failedTest": "pins the limits, the formats and what info() discloses"
+    },
+    {
+      "name": "the message in the longer string is shorter than the page says",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "2c101ab33a611606fcf21ad8309de203ed379761c941f3e769e68d94df3fc1f5",
+      "failedTest": "pins the limits, the formats and what info() discloses"
+    },
+    {
+      "name": "the second pattern allows other lengths than the page says",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "6408f946cd24e72bf87e90f57f953c71e79bc9e6795ec7450d6f2c1038fd01a8",
+      "failedTest": "pins the limits, the formats and what info() discloses"
+    },
+    {
+      "name": "fewer phone numbers may be tested than the page says",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "a69817f6e47806142424c07f1e40f0e67ac02da5c9704bc22e30f83989f5d1bf",
+      "failedTest": "pins the limits, the formats and what info() discloses"
+    },
+    {
+      "name": "more base32 strings may be tested than the page says",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "bc18ecfae583bd511e76d219d7324469c659ccfa1dc3cf40b9cb19ced3adf8db",
+      "failedTest": "pins the limits, the formats and what info() discloses"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "1ceb479e91f8b6dca6723f13368d488ad477424e3c635a66488dfb90ab6b5960",
+      "failedTest": "pins the limits, the formats and what info() discloses"
+    },
+    {
+      "name": "longer texts than the page says",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "214f4364fea06d84808a963c3f4753a452ede880950ccbea2609f157661fd620",
+      "failedTest": "pins the limits, the formats and what info() discloses"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "fd11afac48ce0dc4f44a6eb8ffed33e23488c950f30f8593177303fd8b073845",
+      "failedTest": "stops the game on a wrong type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "the question limit is not enforced",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "36b7be60c351946398628b1f47432d0851c98e414fb05a5453bf522b18ffea22",
+      "failedTest": "answers True only when the receiver opens the string, and counts every question"
+    },
+    {
+      "name": "questions are not counted",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "facf0582fc2138432798ce08830aa66832f2934c27855ac7a7045e766608d610",
+      "failedTest": "answers True only when the receiver opens the string, and counts every question"
+    },
+    {
+      "name": "the helper accepts every string",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "077be3715a096b3afa903db2aee2fea1291ab1ef74494047a713fbd32d1d2737",
+      "failedTest": "answers True only when the receiver opens the string, and counts every question"
+    },
+    {
+      "name": "the helper refuses the original",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "019e625c9b177f99ba8fc9dafa1c7b93d19e2404f48cf5dceed2a5f0ea2cb329",
+      "failedTest": "answers True only when the receiver opens the string, and counts every question"
+    },
+    {
+      "name": "an empty text is accepted",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "7d37638d76184cff5fb26253aa0fc212a2e952dfedf233385540e114c8a73148",
+      "failedTest": "stops the game on a wrong type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "a text of any length is accepted",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "2e00bea77d3e290590b5fdc243118187ff1091b4edd2fb14bcb12551813724a9",
+      "failedTest": "stops the game on a wrong type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "bytes are quietly turned into text",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "484836ce83d2869abae7c17395d69a7a10d682e3fab83182ab31d73a5bff36ea",
+      "failedTest": "stops the game on a wrong type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "other types are quietly turned into text",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "260872dc5b86a93590b10479507a6e75a23f6f7aa3204035a760f8443eb52dc5",
+      "failedTest": "stops the game on a wrong type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "26136a8221e33e8060b898dba3826dfe6083ce8b82b5b75d0d331a0bf70fb707",
+      "failedTest": "stops the game on a wrong type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() accepts None, which the kit refuses",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "ac847a48da38892ca8e3dc75b7121811e33518e2b15ca1b7cd3dda9a4ee6b257",
+      "failedTest": "stops the game on a wrong type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "the original message is reported as a refusal",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "2c597cf51b095c0f0a31144565021840ce72dd1762b5784752c16e373f18af95",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a string that both modes accept is reported as a win",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "bbfee7ff736f1ce78a0d8e4bb1902d216c27affb9df6913155549a358f2669d2",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "unusual characters are shown as they are",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "9d7dd7c4e432771f0a6ab87dbb10b010e4063b8ba4a4230d4e3797306db571e8",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record forgets how many strings were tested",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "7780ec792c62ea9da92b4d3cea8d36dc03eb00851c0409870e9eda112d889e9f",
+      "failedTest": "records the strings, the messages and both decisions with the result"
+    },
+    {
+      "name": "free calls are counted as tested strings",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "c980fdd1a350a5b655fa5f308a99fd8b3c8b8521b16dc8456f232c06f05c92de",
+      "failedTest": "records the strings, the messages and both decisions with the result"
+    },
+    {
+      "name": "the record shows the sent string as the answer",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "f0a94f225531ebb6dafbe5dcac2f8328b9ed72ed626cff3b91c098bc921dd965",
+      "failedTest": "records the strings, the messages and both decisions with the result"
+    },
+    {
+      "name": "the record swaps the two decisions",
+      "file": "src/challenge/substitution.ts",
+      "artifactSha256": "57b038b7128abe68cd1a1c8c8811d449a1bd099a418fafccfa9176f56bc251f9",
+      "failedTest": "records the strings, the messages and both decisions with the result"
+    }
+  ],
+  "allKilled": true
+}

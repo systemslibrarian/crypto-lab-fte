@@ -2,10 +2,12 @@ import { defineConfig, devices } from "@playwright/test";
 
 /**
  * E2E runs against the production build served by `vite preview`, so what passes
- * here is what ships. Two suites:
+ * here is what ships. Three suites:
  *   - a11y.spec.ts    — the axe WCAG A/AA gate, Chromium only (deterministic).
  *   - claims.spec.ts  — the page tells the truth: every printed number is
  *     cross-checked against another surface or re-derived independently.
+ *   - challenge.spec.ts — the Python Challenge: the solutions win, the starters
+ *     and the controls do not, and every rule of the game is enforced.
  *
  * Port 4381 is unique to this lab across the fleet (never the Vite default 4173).
  */
@@ -28,7 +30,7 @@ export default defineConfig({
       // Dark is the only theme this lab ships.
       use: { ...devices["Desktop Chrome"], colorScheme: "dark" }
     },
-    { name: "claims", testMatch: /claims\.spec\.ts/, use: { ...devices["Desktop Chrome"] } }
+    { name: "claims", testMatch: /(claims|challenge)\.spec\.ts/, use: { ...devices["Desktop Chrome"] } }
   ],
   webServer: {
     // Build before serving: `vite preview` only serves whatever is already in

@@ -72,6 +72,9 @@ export function template(): string {
           <p class="cl-hero-sub">FTE · regex-ranked steganography · FF1 (NIST SP 800-38G)</p>
         </div>
       </header>
+      <aside class="challenge-callout" aria-label="Student challenge">
+        <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+      </aside>
 
       <section class="panel quickstart" aria-labelledby="quick-heading">
         <span class="panel-kicker">TRY IT NOW</span>
@@ -1016,11 +1019,14 @@ export function template(): string {
           storage of key material, and nothing sent anywhere. The only network requests it can make
           are the five SHA-384-integrity-pinned scripts in the page head — dagre plus the four
           d3-force modules — and they are a layout enhancement: block them and the automaton still
-          draws, using a built-in layering.
+          draws, using a built-in layering. The Challenge below adds one more download: Python, which
+          is loaded from this same site when you first run a program.
         </p>
       </section>
 
     </main>
+
+    <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
 
     <footer class="scripture-footer shell shell-foot" role="contentinfo">
       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>

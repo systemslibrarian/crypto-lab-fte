@@ -115,31 +115,31 @@ body {
   margin-top: 0;
 }
 
-#app p {
+#app p:where(:not(#challenge *)) {
   line-height: 1.6;
 }
 #app h1,
-#app h2,
-#app h3,
-#app h4 {
+#app h2:where(:not(#challenge *)),
+#app h3:where(:not(#challenge *)),
+#app h4:where(:not(#challenge *)) {
   font-family: var(--font-head);
   letter-spacing: 0.01em;
 }
-#app h2 {
+#app h2:where(:not(#challenge *)) {
   margin: 0 0 0.5rem;
   font-size: clamp(1.15rem, 2.4vw, 1.5rem);
 }
-#app h3 {
+#app h3:where(:not(#challenge *)) {
   margin: 1.25rem 0 0.4rem;
   font-size: 1.02rem;
   color: var(--accent-2);
 }
-#app a {
+#app a:where(:not(#challenge *)) {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-#app a:hover {
+#app a:hover:where(:not(#challenge *)) {
   color: var(--text);
 }
 
@@ -359,7 +359,7 @@ select {
 button {
   font-family: var(--font-body);
 }
-#app button {
+#app button:where(:not(#challenge *)) {
   min-height: var(--tap-min);
   padding: 0.6rem 1.1rem;
   border-radius: var(--radius-sm);
@@ -370,26 +370,26 @@ button {
   font-weight: 600;
   cursor: pointer;
 }
-#app button:hover:not(:disabled) {
+#app button:hover:not(:disabled):where(:not(#challenge *)) {
   background-color: var(--surface-3);
   border-color: var(--accent);
 }
-#app button:disabled {
+#app button:disabled:where(:not(#challenge *)) {
   cursor: not-allowed;
   color: var(--muted);
   border-color: var(--border);
 }
-#app button.primary {
+#app button.primary:where(:not(#challenge *)) {
   background-color: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
 }
-#app button.primary:hover:not(:disabled) {
+#app button.primary:hover:not(:disabled):where(:not(#challenge *)) {
   background-color: color-mix(in srgb, var(--accent) 82%, #ffffff);
   border-color: color-mix(in srgb, var(--accent) 82%, #ffffff);
   color: var(--accent-ink);
 }
-#app button.primary:disabled {
+#app button.primary:disabled:where(:not(#challenge *)) {
   background-color: var(--surface-2);
   border-color: var(--border-strong);
   color: var(--muted);
@@ -1219,6 +1219,56 @@ tr.is-skipped th[scope="row"] {
   margin-top: 0.5rem;
   color: var(--text);
 }
+
+/* ── Student Challenge (the shared panel brings its own stylesheet) ── */
+.challenge-callout {
+  margin: 0 0 0.9rem;
+  background-color: var(--surface);
+}
+.challenge-callout a {
+  font-weight: 700;
+}
+/* The panel stands inside #app but has its own type sizes, spacing and buttons. So this page's rules
+   for p, h2, h3, h4, a and button stop at its edge, with :where(:not(#challenge *)), which adds no
+   weight to them. */
+#challenge {
+  /* The shared panel reads these names. They point at this page's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent-soft);
+  --student-accent-ink: var(--accent-ink);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--bg-soft);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: var(--surface-3);
+  --student-border: var(--border);
+  --student-border-strong: var(--border-strong);
+  --student-text: var(--text);
+  --student-text-dim: var(--text);
+  --student-text-muted: var(--muted);
+  --student-neutral: var(--text);
+  --student-neutral-bg: var(--surface-2);
+  --student-ok: var(--ok);
+  --student-ok-bg: color-mix(in srgb, var(--ok) 12%, var(--surface));
+  --student-ok-ink: var(--text);
+  --student-warning: var(--warn);
+  --student-warning-bg: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --student-alarm: var(--danger);
+  --student-alarm-bg: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  --student-alarm-ink: var(--text);
+  --student-display: var(--font-head);
+  width: min(1120px, 94vw);
+  margin: 0 auto 1.5rem;
+  padding: clamp(1rem, 2.4vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  scroll-margin-top: 5rem;
+}
+#challenge .field {
+  margin: 0;
+}
+/* A program must look exactly as it is typed. Many code fonts draw -> and == as one joined sign. */
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
 
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {

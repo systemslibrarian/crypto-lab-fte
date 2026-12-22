@@ -258,7 +258,12 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   // Seed the OTHER value on purpose: the head script must overwrite it.
-  await page.addInitScript(() => localStorage.setItem('theme', 'light'));
+  // Init scripts run in every frame. The Challenge runs student code in a sandboxed frame that has
+  // no storage on purpose, so only the page itself is given the theme.
+  await page.addInitScript(() => {
+    if (window.top !== window) return;
+    localStorage.setItem('theme', 'light');
+  });
   /* Not page.goto: a suite that navigates and starts asserting cannot
    * tell this lab's server from anyone else's. See e2e/identity.ts. */
   await assertThisLab(page, '.');
@@ -1098,4 +1103,19 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
 
   await page.locator('#dfa-graph-wrap').focus();
   await scanAt('the scrolling graph region focused — its keyboard route');
+
+  // ── The Python Challenge: a finished run and a stopped run ──────────────
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('Challenge: ten games won, with every disclosure open');
+
+  await page
+    .locator('#student-code')
+    .fill('def forge(oracle) -> str:\n    print("stopped on purpose")\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('Challenge: a run stopped by an error in the program');
 }

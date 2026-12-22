@@ -1,0 +1,212 @@
+{
+  "source": "Published values: the nine FF1 samples that NIST released for SP 800-38G, and the AES examples in FIPS 197, Appendix C. The counts of accepted strings follow from the UTF-8 syntax in RFC 3629, section 4. All other values are computed from the inputs shown here.",
+  "computed_with": "Python cryptography 50.0.1 for AES, PBKDF2, HKDF and HMAC. FF1 was written for this file in a separate short script on top of that AES, and it had to reproduce the nine NIST samples first. All values were computed again with the crypto module of Node.js and a second separate FF1, and they agree.",
+  "nist_ff1": [
+    {
+      "key": "2b7e151628aed2a6abf7158809cf4f3c",
+      "tweak": "",
+      "radix": 10,
+      "plaintext": "0123456789",
+      "ciphertext": "2433477484"
+    },
+    {
+      "key": "2b7e151628aed2a6abf7158809cf4f3c",
+      "tweak": "39383736353433323130",
+      "radix": 10,
+      "plaintext": "0123456789",
+      "ciphertext": "6124200773"
+    },
+    {
+      "key": "2b7e151628aed2a6abf7158809cf4f3c",
+      "tweak": "3737373770717273373737",
+      "radix": 36,
+      "plaintext": "0123456789abcdefghi",
+      "ciphertext": "a9tv40mll9kdu509eum"
+    },
+    {
+      "key": "2b7e151628aed2a6abf7158809cf4f3cef4359d8d580aa4f",
+      "tweak": "",
+      "radix": 10,
+      "plaintext": "0123456789",
+      "ciphertext": "2830668132"
+    },
+    {
+      "key": "2b7e151628aed2a6abf7158809cf4f3cef4359d8d580aa4f",
+      "tweak": "39383736353433323130",
+      "radix": 10,
+      "plaintext": "0123456789",
+      "ciphertext": "2496655549"
+    },
+    {
+      "key": "2b7e151628aed2a6abf7158809cf4f3cef4359d8d580aa4f",
+      "tweak": "3737373770717273373737",
+      "radix": 36,
+      "plaintext": "0123456789abcdefghi",
+      "ciphertext": "xbj3kv35jrawxv32ysr"
+    },
+    {
+      "key": "2b7e151628aed2a6abf7158809cf4f3cef4359d8d580aa4f7f036d6f04fc6a94",
+      "tweak": "",
+      "radix": 10,
+      "plaintext": "0123456789",
+      "ciphertext": "6657667009"
+    },
+    {
+      "key": "2b7e151628aed2a6abf7158809cf4f3cef4359d8d580aa4f7f036d6f04fc6a94",
+      "tweak": "39383736353433323130",
+      "radix": 10,
+      "plaintext": "0123456789",
+      "ciphertext": "1001623463"
+    },
+    {
+      "key": "2b7e151628aed2a6abf7158809cf4f3cef4359d8d580aa4f7f036d6f04fc6a94",
+      "tweak": "3737373770717273373737",
+      "radix": 36,
+      "plaintext": "0123456789abcdefghi",
+      "ciphertext": "xs8a0azh2avyalyzuwd"
+    }
+  ],
+  "fips197": [
+    {
+      "key": "000102030405060708090a0b0c0d0e0f",
+      "plaintext": "00112233445566778899aabbccddeeff",
+      "ciphertext": "69c4e0d86a7b0430d8cdb78070b4c55a"
+    },
+    {
+      "key": "000102030405060708090a0b0c0d0e0f1011121314151617",
+      "plaintext": "00112233445566778899aabbccddeeff",
+      "ciphertext": "dda97ca4864cdfe06eaf70a0ec0d7191"
+    },
+    {
+      "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "plaintext": "00112233445566778899aabbccddeeff",
+      "ciphertext": "8ea2b7ca516745bfeafc49904b496089"
+    }
+  ],
+  "accepted_strings": [
+    {
+      "exercise": "phone-number",
+      "n": 14,
+      "strings": "10000000000",
+      "accepted": "385939457"
+    },
+    {
+      "exercise": "base32-text",
+      "n": 4,
+      "strings": "1048576",
+      "accepted": "18433"
+    },
+    {
+      "exercise": "base32-text",
+      "n": 5,
+      "strings": "33554432",
+      "accepted": "2668545"
+    },
+    {
+      "exercise": "base32-text",
+      "n": 6,
+      "strings": "1073741824",
+      "accepted": "2668545"
+    },
+    {
+      "exercise": "base32-text",
+      "n": 7,
+      "strings": "34359738368",
+      "accepted": "385939457"
+    },
+    {
+      "exercise": "base32-text",
+      "n": 32,
+      "strings": "1461501637330902918203684832716283019655932542976",
+      "accepted": "97177712013752755682712974418062682945537"
+    }
+  ],
+  "phone-number": {
+    "pattern": "\\(\\d{3}\\) \\d{3}-\\d{4}",
+    "n": 14,
+    "passphrase": "classroom phone passphrase",
+    "salt": "000102030405060708090a0b0c0d0e0f",
+    "message": "fte",
+    "message_key": "76c05633f10bc304df65d7c076ad02616d359cc53d515c8e6cfbdece045bb491",
+    "ff1_key": "328844749d22b58a0de46ecd0e2cc4fc",
+    "stego": "(629) 747-3646",
+    "root": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "sealed": [
+      "(669) 921-1111",
+      "(772) 361-7039",
+      "(040) 561-9340",
+      "(369) 372-8266",
+      "(021) 136-2817"
+    ],
+    "cases": [
+      {
+        "text": "(101) 140-3742",
+        "refusal": "",
+        "message": "=\u0017\u0274"
+      },
+      {
+        "text": "(410) 710-6867",
+        "refusal": "",
+        "message": "\u07e8r\u007f"
+      },
+      {
+        "text": "(995) 446-1467",
+        "refusal": "frame-byte",
+        "message": ""
+      },
+      {
+        "text": "(473) 575-6412",
+        "refusal": "utf-8",
+        "message": ""
+      }
+    ]
+  },
+  "base32-text": {
+    "pattern": "[a-z2-7]{1,64}",
+    "n": 32,
+    "passphrase": "classroom base32 passphrase",
+    "salt": "101112131415161718191a1b1c1d1e1f",
+    "message": "covertxt",
+    "message_key": "e24e670cebb231b3cc3a11df904d81ef97348a23612407c40bff8bede163f2d6",
+    "ff1_key": "4f725b974f5c72fca9ce52361871c449",
+    "stego": "6nvtphexgtduq4t7djvk6ntnzkvjx73m",
+    "root": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+    "sealed": [
+      "dkqyc2hl7of5zmb6f4khxm6lkzcleid5"
+    ],
+    "cases": [
+      {
+        "text": "lvchi",
+        "refusal": "",
+        "message": "\u000b\u0005)"
+      },
+      {
+        "text": "ll2th2q",
+        "refusal": "",
+        "message": "\nX!\u001e"
+      },
+      {
+        "text": "2222222222222222222aspvjpl3zu25w",
+        "refusal": "frame-byte",
+        "message": ""
+      },
+      {
+        "text": "zu25w",
+        "refusal": "utf-8",
+        "message": ""
+      },
+      {
+        "text": "abc",
+        "refusal": "too-few-strings",
+        "message": ""
+      },
+      {
+        "text": "tfpgxpg",
+        "refusal": "",
+        "message": "a",
+        "why": "decrypts to the bytes ef bb bf 61: a byte order mark, which the receiver drops, and the letter a"
+      }
+    ],
+    "same_message_other_string": "i6wx3xcxk2jglwtaschqwb6tjnexhxxmyozvoi3d"
+  }
+}
