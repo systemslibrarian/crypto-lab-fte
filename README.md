@@ -558,6 +558,7 @@ Measured on the development container; your numbers will differ, but the shape w
 - **AES component.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). The defining AES construction specification for the component named in the lab.
 - **HKDF component.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The extract-and-expand key-derivation specification.
 - **X25519 component.** A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). The curve and function specification for the X25519 key-agreement component.
+- **FF1 format-preserving layer.** Morris Dworkin. Recommendation for Block Cipher Modes of Operation: Methods for Format-Preserving Encryption. NIST SP 800-38G, updated final, 2016. [doi:10.6028/NIST.SP.800-38G](https://doi.org/10.6028/NIST.SP.800-38G). Defines FF1, used to encipher ranked values inside the regex-language slice. The lab separately specifies regex ranking, length/domain restrictions and cycle walking; this citation identifies the 2016 updated-final specification.
 
 <!-- END GENERATED FURTHER READING -->
 

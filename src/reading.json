@@ -22,5 +22,13 @@
     "catalogId": "CL18696",
     "checkedUtc": "2026-12-21",
     "note": "The curve and function specification for the X25519 key-agreement component."
+  },
+  {
+    "label": "FF1 format-preserving layer",
+    "citation": "Morris Dworkin. Recommendation for Block Cipher Modes of Operation: Methods for Format-Preserving Encryption. NIST SP 800-38G, updated final, 2016.",
+    "doi": "10.6028/NIST.SP.800-38G",
+    "catalogId": "CL11475",
+    "checkedUtc": "2026-12-22",
+    "note": "Defines FF1, used to encipher ranked values inside the regex-language slice. The lab separately specifies regex ranking, length/domain restrictions and cycle walking; this citation identifies the 2016 updated-final specification."
   }
 ]
