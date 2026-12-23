@@ -1,19 +1,9 @@
 import { initUI } from "./ui/controller.ts";
 import { mountFteChallenge } from "./student-challenge.ts";
+import { trackExhibitStrip } from "./ui/strip.ts";
 
 const app = document.getElementById("app");
 if (app) initUI(app);
-
-/** The exhibit strip underlines the exhibit a reader last jumped to. */
-const stripLinks = [...document.querySelectorAll<HTMLAnchorElement>(".exhibit-strip a.exhibit-strip-item")];
-const markCurrentExhibit = (): void => {
-  for (const link of stripLinks) {
-    if (link.hash === location.hash) link.setAttribute("aria-current", "true");
-    else link.removeAttribute("aria-current");
-  }
-};
-markCurrentExhibit();
-window.addEventListener("hashchange", markCurrentExhibit);
 
 const challenge = document.getElementById("challenge");
 if (challenge) {
@@ -32,3 +22,5 @@ if (challenge) {
   openChallengeLink();
   window.addEventListener("hashchange", openChallengeLink);
 }
+
+trackExhibitStrip();
