@@ -104,15 +104,18 @@ body {
   outline-offset: 2px;
 }
 
-/* ── Shell ── */
-.shell {
+/* ── Page column ──
+   <main> (with the Challenge as its last exhibit), Further reading, Related
+   demos and the scripture footer share this one column, so their left and
+   right edges line up. */
+.page-column {
   width: min(1120px, 94vw);
-  margin: 1.5rem auto 2.5rem;
+  margin: 0 auto;
   padding-left: env(safe-area-inset-left, 0);
   padding-right: env(safe-area-inset-right, 0);
 }
-.shell-foot {
-  margin-top: 0;
+.shell {
+  margin: 1.5rem 0 2.5rem;
 }
 
 #app p:where(:not(#challenge *)) {
@@ -199,33 +202,8 @@ body {
   line-height: 1.5;
   color: var(--text);
 }
-/*
- * The hero carries the title and nothing else.
- *
- * It used to carry the description and the "why it matters" aside too, which
- * on a 390x844 phone put the first thing a reader could PRESS 1,016px down —
- * past the fold, behind two paragraphs. The demo's best moment is a phone
- * number appearing where a ciphertext should be, and that moment should be
- * free. So the prose moved below the encoder into `.cl-hero-context`, which
- * reproduces the old two-column row in its new position.
- */
-.cl-hero-context {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: clamp(1rem, 4vw, 3rem);
-  flex-wrap: wrap;
-  margin: 0 0 1.5rem;
-}
-.cl-hero-context .cl-hero-desc {
-  flex: 1 1 22rem;
-  min-width: min(100%, 20rem);
-  margin: 0;
-}
-
 @media (max-width: 640px) {
-  .cl-hero,
-  .cl-hero-context {
+  .cl-hero {
     flex-direction: column;
   }
   /*
@@ -243,12 +221,70 @@ body {
      fix — see the same block in crypto-lab-rsa-forge and format-ward. This lab
      had only ever reset `.cl-hero-why`, which is why it kept the dead space
      the rest of the fleet had already lost. */
-  .cl-hero-main,
-  .cl-hero-context .cl-hero-desc {
+  .cl-hero-main {
     flex-basis: auto;
     min-width: 0;
   }
 }
+
+/* ── Exhibit strip: a jump menu to the ten exhibits and the Challenge ──
+   --strip-line is the cell boundary: --border-strong, the control-boundary colour (3.6:1 or more against the
+   page and a cell). Each cell draws its own top and left line; the list draws the right and bottom edge. */
+.exhibit-strip { --strip-line: var(--control-border, var(--border-strong, var(--border))); margin: 1.25rem 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+/* The page's prose-link colour and underline (#app a) stop at the strip's cells. */
+#app .exhibit-strip a.exhibit-strip-item { color: var(--text); text-decoration: none; }
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--muted); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* A jump lands with the exhibit's top just under the sticky top bar. */
+.panel[id^="exhibit-"] { scroll-margin-top: 5rem; }
 
 /* ── Chips ── */
 .chip-row {
@@ -685,20 +721,6 @@ details.glossary > div {
 .refs li {
   margin-bottom: 0.55rem;
   line-height: 1.55;
-}
-
-/* ── Scripture footer ── */
-.scripture-footer {
-  width: min(1120px, 94vw);
-  margin: 0 auto 2.5rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 0.88rem;
-  text-align: center;
-}
-.scripture-footer p {
-  margin: 0;
 }
 
 /* ── Two-column split where there is room ── */
@@ -1257,8 +1279,7 @@ tr.is-skipped th[scope="row"] {
   --student-alarm-bg: color-mix(in srgb, var(--danger) 12%, var(--surface));
   --student-alarm-ink: var(--text);
   --student-display: var(--font-head);
-  width: min(1120px, 94vw);
-  margin: 0 auto 1.5rem;
+  margin: 0 0 1.25rem;
   padding: clamp(1rem, 2.4vw, 1.5rem);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -1270,31 +1291,28 @@ tr.is-skipped th[scope="row"] {
 /* A program must look exactly as it is typed. Many code fonts draw -> and == as one joined sign. */
 #challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* ── The end of the page: Further reading, Related demos and the scripture footer ──
+   The two generated blocks are written by scripts/reading-sync.mjs (npm run reading:write). They sit outside
+   #app, so the lab's own heading font and link colours are given here. --accent-soft is the accent for text on
+   the body backdrop (5.8:1 there), and --border-strong gives each Related demos link a 3:1 edge. */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading * { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--surface);
-  color: var(--text);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
-#further-reading li + li { margin-top: 0.9rem; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-family: var(--font-head); font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--muted); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
-
-/* Related demos, generated after Further reading by scripts/reading-sync.mjs (npm run reading:write). */
-.related-demos {
-  box-sizing: border-box;
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 0 auto 1.5rem;
-}
-.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+.related-demos { margin: 0 0 1.5rem; }
 .related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
 .related-demos a {
   display: inline-block;
@@ -1306,3 +1324,8 @@ tr.is-skipped th[scope="row"] {
 }
 .related-demos a:hover,
 .related-demos a:focus-visible { border-color: var(--accent-soft); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--muted); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}

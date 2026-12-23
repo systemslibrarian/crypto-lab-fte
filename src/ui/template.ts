@@ -70,11 +70,40 @@ export function template(): string {
         <div class="cl-hero-main">
           <h1 class="cl-hero-title">Format-Transforming Encryption</h1>
           <p class="cl-hero-sub">FTE · regex-ranked steganography · FF1 (NIST SP 800-38G)</p>
+          <p class="cl-hero-desc">
+            Compile a regular expression to a minimal DFA, count its length-n language exactly, and
+            encipher real AES-CTR ciphertext into that count — so the output is guaranteed to be a
+            member of the language, and a regex classifier watching the wire sees a phone number.
+          </p>
         </div>
+        <aside class="cl-hero-why" aria-label="Why it matters">
+          <span class="cl-hero-why-label">WHY IT MATTERS</span>
+          <p class="cl-hero-why-text">
+            Censorship systems and DPI middleboxes classify traffic by what it looks like. FTE was
+            built to answer that: it makes ciphertext satisfy the classifier's own regex, exactly and
+            provably, without weakening the cipher underneath.
+          </p>
+        </aside>
       </header>
       <aside class="challenge-callout" aria-label="Student challenge">
         <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
       </aside>
+
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Format</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Automaton</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Encode</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> The adversary</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Decode</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> Counts</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-7"><span class="exhibit-strip-num" aria-hidden="true">07</span> Honest limitations</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-8"><span class="exhibit-strip-num" aria-hidden="true">08</span> The fix</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-9"><span class="exhibit-strip-num" aria-hidden="true">09</span> Keys, fragments, freshness</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-10"><span class="exhibit-strip-num" aria-hidden="true">10</span> Sources</a></li>
+          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">11</span> Challenge</a></li>
+        </ol>
+      </nav>
 
       <section class="panel quickstart" aria-labelledby="quick-heading">
         <span class="panel-kicker">TRY IT NOW</span>
@@ -109,22 +138,6 @@ export function template(): string {
           <a href="#format-heading" id="quick-jump">See how this works &mdash; the regex, the automaton and the arithmetic</a>
         </p>
       </section>
-
-      <div class="cl-hero-context">
-        <p class="cl-hero-desc">
-          Compile a regular expression to a minimal DFA, count its length-n language exactly, and
-          encipher real AES-CTR ciphertext into that count — so the output is guaranteed to be a
-          member of the language, and a regex classifier watching the wire sees a phone number.
-        </p>
-        <aside class="cl-hero-why" aria-label="Why it matters">
-          <span class="cl-hero-why-label">WHY IT MATTERS</span>
-          <p class="cl-hero-why-text">
-            Censorship systems and DPI middleboxes classify traffic by what it looks like. FTE was
-            built to answer that: it makes ciphertext satisfy the classifier's own regex, exactly and
-            provably, without weakening the cipher underneath.
-          </p>
-        </aside>
-      </div>
 
       <div class="chip-row" role="list" aria-label="Primitives used">
         <span class="chip primary" role="listitem">Format-Transforming Encryption</span>
@@ -193,7 +206,7 @@ export function template(): string {
         </p>
       </section>
 
-      <section class="panel" aria-labelledby="format-heading">
+      <section class="panel" id="exhibit-1" aria-labelledby="format-heading">
         <span class="panel-kicker">1 · FORMAT</span>
         <h2 id="format-heading">Regex &amp; format</h2>
         <p>
@@ -256,7 +269,7 @@ export function template(): string {
         <p class="field-note" id="preset-note">&nbsp;</p>
       </section>
 
-      <section class="panel" aria-labelledby="dfa-heading">
+      <section class="panel" id="exhibit-2" aria-labelledby="dfa-heading">
         <span class="panel-kicker">2 · AUTOMATON</span>
         <h2 id="dfa-heading">The minimized DFA</h2>
         <p>
@@ -318,7 +331,7 @@ export function template(): string {
         </details>
       </section>
 
-      <section class="panel" aria-labelledby="encode-heading">
+      <section class="panel" id="exhibit-3" aria-labelledby="encode-heading">
         <span class="panel-kicker">3 · ENCODE</span>
         <h2 id="encode-heading">Encode a message into the format</h2>
         <p>
@@ -420,7 +433,7 @@ export function template(): string {
         </details>
       </section>
 
-      <section class="panel classifier" aria-labelledby="classifier-heading">
+      <section class="panel classifier" id="exhibit-4" aria-labelledby="classifier-heading">
         <span class="panel-kicker">4 · THE ADVERSARY</span>
         <h2 id="classifier-heading">Run the classifier</h2>
         <p>
@@ -469,7 +482,7 @@ export function template(): string {
         <p class="callout" id="classifier-summary">Nothing classified yet.</p>
       </section>
 
-      <section class="panel" aria-labelledby="decode-heading">
+      <section class="panel" id="exhibit-5" aria-labelledby="decode-heading">
         <span class="panel-kicker">5 · DECODE</span>
         <h2 id="decode-heading">Decode it back</h2>
         <p>
@@ -510,7 +523,7 @@ export function template(): string {
         <output id="decode-out" class="mono-out is-empty" for="decode-run decode-stego">Nothing decoded yet.</output>
       </section>
 
-      <section class="panel" aria-labelledby="counts-heading">
+      <section class="panel" id="exhibit-6" aria-labelledby="counts-heading">
         <span class="panel-kicker">6 · COUNTS</span>
         <h2 id="counts-heading">The count table</h2>
         <p>
@@ -541,7 +554,7 @@ export function template(): string {
         <p class="field-note" id="counts-note">&nbsp;</p>
       </section>
 
-      <section class="panel limits" aria-labelledby="limits-heading">
+      <section class="panel limits" id="exhibit-7" aria-labelledby="limits-heading">
         <span class="panel-kicker">7 · HONEST LIMITATIONS</span>
         <h2 id="limits-heading">What this does not do</h2>
         <p>
@@ -706,7 +719,7 @@ export function template(): string {
         </div>
       </section>
 
-      <section class="panel" aria-labelledby="fix-heading">
+      <section class="panel" id="exhibit-8" aria-labelledby="fix-heading">
         <span class="panel-kicker">8 · THE FIX</span>
         <h2 id="fix-heading">What production would actually require</h2>
         <p>
@@ -821,7 +834,7 @@ export function template(): string {
         </div>
       </section>
 
-      <section class="panel" aria-labelledby="beyond-heading">
+      <section class="panel" id="exhibit-9" aria-labelledby="beyond-heading">
         <span class="panel-kicker">9 · KEYS, FRAGMENTS, FRESHNESS</span>
         <h2 id="beyond-heading">The three things a mode still is not a protocol without</h2>
         <p>
@@ -914,7 +927,7 @@ export function template(): string {
         <p class="field-note" id="replay-window">&nbsp;</p>
       </section>
 
-      <section class="panel refs" aria-labelledby="refs-heading">
+      <section class="panel refs" id="exhibit-10" aria-labelledby="refs-heading">
         <span class="panel-kicker">10 · SOURCES</span>
         <h2 id="refs-heading">References</h2>
         <ol>
@@ -1024,12 +1037,7 @@ export function template(): string {
         </p>
       </section>
 
+      <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
     </main>
-
-    <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
-
-    <footer class="scripture-footer shell shell-foot" role="contentinfo">
-      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
-    </footer>
   `;
 }

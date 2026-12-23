@@ -651,9 +651,10 @@ export async function scan(page: Page, label: string): Promise<void> {
   // than WCAG-tagged, so `withTags` alone does not reach them — and this page
   // has the shape they catch: a sticky `<header role="banner">` above a
   // `<div id="app">` holding a `<header class="cl-hero">` with an
-  // `<aside class="cl-hero-why">` inside it, one `<nav>` in the shared bar, one
-  // `<main>`, and a `<footer role="contentinfo">` that is a SIBLING of main so
-  // contentinfo stays a top-level landmark.
+  // `<aside class="cl-hero-why">` inside it, three `<nav>`s (the shared bar,
+  // the exhibit strip and Related demos), one `<main>`, and a scripture
+  // `<footer>` that sits after main, outside it, so contentinfo stays a
+  // top-level landmark.
   const wcag = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   const landmarks = await new AxeBuilder({ page })
     .withRules([

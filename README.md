@@ -123,11 +123,12 @@ thing runs client-side with no backend, no storage of key material, and nothing 
 
 A tour of the interactive panels, numbered as the page numbers them.
 
-0. **Try it now.** A compact encoder in the first viewport: message, passphrase, one button, and
-   the resulting phone number in large type with the classifier's verdict beside it. It owns no
+0. **Try it now.** A compact encoder right after the exhibit strip: message, passphrase, one button,
+   and the resulting phone number in large type with the classifier's verdict beside it. It owns no
    cryptography of its own — it drives the same encode path as panel 3 and mirrors the result, so
-   the two physically cannot disagree. On a 390 x 844 phone the field, the button and the result
-   are all above the fold.
+   the two physically cannot disagree. On a 1280 x 900 screen the field, the button and the result
+   are all in the first viewport; on a phone they come after the title, the "Why it matters" box,
+   the Challenge link and the exhibit strip.
 
 1. **Regex and format.** Four presets plus a free-text pattern box. The automaton, the capacity
    arithmetic and the count table recompute as you type (180 ms debounce). The stat row reports
