@@ -1286,3 +1286,23 @@ tr.is-skipped th[scope="row"] {
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* Related demos, generated after Further reading by scripts/reading-sync.mjs (npm run reading:write). */
+.related-demos {
+  box-sizing: border-box;
+  width: calc(100% - 2rem);
+  max-width: 1100px;
+  margin: 0 auto 1.5rem;
+}
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--accent-soft);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent-soft); text-decoration: underline; }

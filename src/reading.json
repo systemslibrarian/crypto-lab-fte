@@ -1,5 +1,13 @@
 [
   {
+    "label": "Original format-transforming encryption paper",
+    "citation": "Kevin P. Dyer, Scott E. Coull, Thomas Ristenpart, Thomas Shrimpton. Protocol Misidentification Made Easy with Format-Transforming Encryption. ACM Conference on Computer and Communications Security (CCS), 2013.",
+    "doi": "10.1145/2508859.2516657",
+    "catalogId": "CL9729",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces FTE, symmetric encryption whose ciphertext is transformed into a format of the user's choosing, builds a record layer on it that made every DPI system the authors evaluated mislabel the traffic, and runs it through Tor past the Great Firewall of China: the construction this lab rebuilds, and the DPI adversary that the classifier of section 4 stands in for."
+  },
+  {
     "label": "AES component",
     "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023.",
     "doi": "10.6028/NIST.FIPS.197-upd1",
@@ -30,5 +38,29 @@
     "catalogId": "CL11475",
     "checkedUtc": "2026-12-22",
     "note": "Defines FF1, used to encipher ranked values inside the regex-language slice. The lab separately specifies regex ranking, length/domain restrictions and cycle walking; this citation identifies the 2016 updated-final specification."
+  },
+  {
+    "label": "Message-recovery attack on FF1 over small domains",
+    "citation": "Mihir Bellare, Viet Tung Hoang, Stefano Tessaro. Message-Recovery Attacks on Feistel-Based Format Preserving Encryption. ACM Conference on Computer and Communications Security (CCS), 2016.",
+    "doi": "10.1145/2976749.2978390",
+    "catalogId": "CL394",
+    "checkedUtc": "2026-12-23",
+    "note": "Recovers a target message from FF1 and FF3 ciphertexts when the message space is small (a 4-bit message from 2^25 FF1 examples, with only three messages per tweak), and notes that more Feistel rounds would put the attacks out of reach: the small-domain risk the lab names when it refuses to encipher into a language slice of fewer than 10^6 strings."
+  },
+  {
+    "label": "Detecting FTE on the wire",
+    "citation": "Liang Wang, Kevin P. Dyer, Aditya Akella, Thomas Ristenpart, Thomas Shrimpton. Seeing through Network-Protocol Obfuscation. ACM Conference on Computer and Communications Security (CCS), 2015.",
+    "doi": "10.1145/2810103.2813715",
+    "catalogId": "CL11739",
+    "checkedUtc": "2026-12-23",
+    "note": "Measures, on real network traffic, how well DPI detects the protocol obfuscators distributed with Tor, builds new attacks against five of them, FTE among them, and concludes that a determined censor could detect all five with false-positive rates low enough for many censorship settings: the limitation “Format membership is not realistic traffic” in section 7, tested against real captures."
+  },
+  {
+    "label": "Generic composition of encryption and a MAC",
+    "citation": "Mihir Bellare, Chanathip Namprempre. Authenticated Encryption: Relations among Notions and Analysis of the Generic Composition Paradigm. Advances in Cryptology – ASIACRYPT 2000, Springer, 2000.",
+    "doi": "10.1007/3-540-44448-3_41",
+    "catalogId": "CL615",
+    "checkedUtc": "2026-12-23",
+    "note": "Relates the notions of authenticated encryption and analyses the generic composition paradigm, the ways of building it from an encryption scheme and a MAC: the background to the encrypt-then-MAC mode of section 8, which refuses the substituted strings that the unauthenticated mode opens in section 7 and in the Challenge."
   }
 ]

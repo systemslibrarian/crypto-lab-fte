@@ -1,6 +1,6 @@
 {
   "checkedUtc": "2026-12-22T03:55:49.919394+00:00",
-  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions, secure-implementation standards, and the format-transforming encryption, FF1 small-domain, FTE detection and generic-composition research papers added to Further reading on 2026-12-23. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
       "catalogId": "CL11485",
@@ -75,6 +75,76 @@
       "editionNote": "The March 2016 recommendation was updated on 4 August 2016; this reading links the updated final landing page. The earlier March-only landing page is marked withdrawn/superseded. Version-specific implementation context only, not a new deployment recommendation.",
       "catalogRowAtCheck": 35041,
       "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only."
+    },
+    {
+      "doi": "10.1145/2508859.2516657",
+      "title": "Protocol Misidentification Made Easy with Format-Transforming Encryption",
+      "authors": [
+        "Kevin P. Dyer",
+        "Scott E. Coull",
+        "Thomas Ristenpart",
+        "Thomas Shrimpton"
+      ],
+      "year": 2013,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS 2013), pp. 61–72",
+      "citation": "Kevin P. Dyer, Scott E. Coull, Thomas Ristenpart, Thomas Shrimpton. Protocol Misidentification Made Easy with Format-Transforming Encryption. ACM Conference on Computer and Communications Security (CCS), 2013.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2508859.2516657",
+      "catalogId": "CL9729",
+      "catalogIdentityStatus": "DOI, title and first author matched the Master Catalog row (OpenAlex writes the title in lower case). The row gives 2012, the year of the IACR ePrint posting (2012/494); OpenAlex gives 2013 for this DOI, the year of the CCS proceedings, which the citation uses.",
+      "noteBasis": "Note checked against the OpenAlex abstract.",
+      "checkedUtc": "2026-12-23T04:35:36Z"
+    },
+    {
+      "doi": "10.1145/2976749.2978390",
+      "title": "Message-Recovery Attacks on Feistel-Based Format Preserving Encryption",
+      "authors": [
+        "Mihir Bellare",
+        "Viet Tung Hoang",
+        "Stefano Tessaro"
+      ],
+      "year": 2016,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS 2016), pp. 444–455",
+      "citation": "Mihir Bellare, Viet Tung Hoang, Stefano Tessaro. Message-Recovery Attacks on Feistel-Based Format Preserving Encryption. ACM Conference on Computer and Communications Security (CCS), 2016.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2976749.2978390",
+      "catalogId": "CL394",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row.",
+      "noteBasis": "Note checked against the OpenAlex abstract.",
+      "checkedUtc": "2026-12-23T04:35:36Z"
+    },
+    {
+      "doi": "10.1145/2810103.2813715",
+      "title": "Seeing through Network-Protocol Obfuscation",
+      "authors": [
+        "Liang Wang",
+        "Kevin P. Dyer",
+        "Aditya Akella",
+        "Thomas Ristenpart",
+        "Thomas Shrimpton"
+      ],
+      "year": 2015,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS 2015), pp. 57–69",
+      "citation": "Liang Wang, Kevin P. Dyer, Aditya Akella, Thomas Ristenpart, Thomas Shrimpton. Seeing through Network-Protocol Obfuscation. ACM Conference on Computer and Communications Security (CCS), 2015.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2810103.2813715",
+      "catalogId": "CL11739",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row.",
+      "noteBasis": "Note checked against the OpenAlex abstract.",
+      "checkedUtc": "2026-12-23T04:35:36Z"
+    },
+    {
+      "doi": "10.1007/3-540-44448-3_41",
+      "title": "Authenticated Encryption: Relations among Notions and Analysis of the Generic Composition Paradigm",
+      "authors": [
+        "Mihir Bellare",
+        "Chanathip Namprempre"
+      ],
+      "year": 2000,
+      "venue": "Advances in Cryptology – ASIACRYPT 2000, Lecture Notes in Computer Science, Springer, pp. 531–545",
+      "citation": "Mihir Bellare, Chanathip Namprempre. Authenticated Encryption: Relations among Notions and Analysis of the Generic Composition Paradigm. Advances in Cryptology – ASIACRYPT 2000, Springer, 2000.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-44448-3_41",
+      "catalogId": "CL615",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row (the row writes the title with lower-case 'notions', 'analysis', 'generic composition paradigm').",
+      "noteBasis": "OpenAlex holds no abstract for this DOI or for the Journal of Cryptology version; the note keeps to what the title states and to what this lab's own exhibits show.",
+      "checkedUtc": "2026-12-23T04:35:36Z"
     }
   ],
   "catalogSelection": {

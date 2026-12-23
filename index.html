@@ -185,16 +185,34 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction specifications and implementation references for the components named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Original format-transforming encryption paper.</strong> Kevin P. Dyer, Scott E. Coull, Thomas Ristenpart, Thomas Shrimpton. Protocol Misidentification Made Easy with Format-Transforming Encryption. ACM Conference on Computer and Communications Security (CCS), 2013. <a href="https://doi.org/10.1145/2508859.2516657" target="_blank" rel="noopener noreferrer">doi:10.1145/2508859.2516657</a>. Introduces FTE, symmetric encryption whose ciphertext is transformed into a format of the user&#39;s choosing, builds a record layer on it that made every DPI system the authors evaluated mislabel the traffic, and runs it through Tor past the Great Firewall of China: the construction this lab rebuilds, and the DPI adversary that the classifier of section 4 stands in for.</li>
       <li><strong>AES component.</strong> National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. <a href="https://doi.org/10.6028/NIST.FIPS.197-upd1" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.197-upd1</a>. The defining AES construction specification for the component named in the lab.</li>
       <li><strong>HKDF component.</strong> Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. The extract-and-expand key-derivation specification.</li>
       <li><strong>X25519 component.</strong> A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7748" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7748</a>. The curve and function specification for the X25519 key-agreement component.</li>
       <li><strong>FF1 format-preserving layer.</strong> Morris Dworkin. Recommendation for Block Cipher Modes of Operation: Methods for Format-Preserving Encryption. NIST SP 800-38G, updated final, 2016. <a href="https://doi.org/10.6028/NIST.SP.800-38G" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38G</a>. Defines FF1, used to encipher ranked values inside the regex-language slice. The lab separately specifies regex ranking, length/domain restrictions and cycle walking; this citation identifies the 2016 updated-final specification.</li>
+      <li><strong>Message-recovery attack on FF1 over small domains.</strong> Mihir Bellare, Viet Tung Hoang, Stefano Tessaro. Message-Recovery Attacks on Feistel-Based Format Preserving Encryption. ACM Conference on Computer and Communications Security (CCS), 2016. <a href="https://doi.org/10.1145/2976749.2978390" target="_blank" rel="noopener noreferrer">doi:10.1145/2976749.2978390</a>. Recovers a target message from FF1 and FF3 ciphertexts when the message space is small (a 4-bit message from 2^25 FF1 examples, with only three messages per tweak), and notes that more Feistel rounds would put the attacks out of reach: the small-domain risk the lab names when it refuses to encipher into a language slice of fewer than 10^6 strings.</li>
+      <li><strong>Detecting FTE on the wire.</strong> Liang Wang, Kevin P. Dyer, Aditya Akella, Thomas Ristenpart, Thomas Shrimpton. Seeing through Network-Protocol Obfuscation. ACM Conference on Computer and Communications Security (CCS), 2015. <a href="https://doi.org/10.1145/2810103.2813715" target="_blank" rel="noopener noreferrer">doi:10.1145/2810103.2813715</a>. Measures, on real network traffic, how well DPI detects the protocol obfuscators distributed with Tor, builds new attacks against five of them, FTE among them, and concludes that a determined censor could detect all five with false-positive rates low enough for many censorship settings: the limitation “Format membership is not realistic traffic” in section 7, tested against real captures.</li>
+      <li><strong>Generic composition of encryption and a MAC.</strong> Mihir Bellare, Chanathip Namprempre. Authenticated Encryption: Relations among Notions and Analysis of the Generic Composition Paradigm. Advances in Cryptology – ASIACRYPT 2000, Springer, 2000. <a href="https://doi.org/10.1007/3-540-44448-3_41" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-44448-3_41</a>. Relates the notions of authenticated encryption and analyses the generic composition paradigm, the ways of building it from an encryption scheme and a MAC: the background to the encrypt-then-MAC mode of section 8, which refuses the substituted strings that the unauthenticated mode opens in section 7 and in the Challenge.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+    <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-format-ward/">Format Ward</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-honey-encryption/">Honey Encryption</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-stego-suite/">Stego Suite</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-covert-channel-studio/">Covert Channel Studio</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-mac-race/">MAC Race</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <script type="module" src="./src/main.ts"></script>
   </body>
