@@ -460,7 +460,7 @@ build-time secret; opening `dist/index.html` through any static server is enough
 
 ## Build & Verify
 
-`npm test` first runs the **11 checks of the Python kit** in `python/tests/test_kit.py` (about 10 seconds),
+`npm test` first runs the **18 checks of the Python kit** in `python/tests/test_kit.py` (about 10 seconds),
 and then **179 Vitest tests across 17 files** (the bulk of the time is PBKDF2, which is the point):
 
 | File | Tests | What it pins down |
