@@ -204,8 +204,9 @@ A tour of the interactive panels, numbered as the page numbers them.
    thirty is refused 60 times out of 60.
 9. **Keys, fragments, freshness.** The three things the mode above still is not a protocol
    without. A **live X25519 exchange** (P-256 where the browser lacks it) in which two sides
-   derive an identical root from public keys alone — with the caveat stated plainly that
-   unauthenticated Diffie–Hellman is wide open to an active machine-in-the-middle.
+   derive an identical root, each from its own private key and the other side's public key — with
+   the caveat stated plainly that unauthenticated Diffie–Hellman is wide open to an active
+   machine-in-the-middle.
    **Fragmentation**, which is how a phone number carries an authenticated message after all: the
    counter doubles as the sequence number, only the first fragment spends a byte on the count, and
    one tag covers the whole message, so tampering with any single piece fails all of it. A 14-byte
@@ -476,7 +477,7 @@ and then **179 Vitest tests across 17 files** (the bulk of the time is PBKDF2, w
 | `src/substitute.test.ts` | 6 | Every substituted string a genuine language member and never the original; **no substitution ever returning the message that was sent**; the three outcomes partitioning the run; and the measured pass-the-frame-byte rate tracking `frameByteFalseAccept`'s closed form, which counts intervals rather than running the cipher |
 | `src/aead.test.ts` | 18 | The capacity budget refusing what it says it refuses; fixed-size padding making the wire length constant; `n` never grown; resynchronisation across a gap without transmitting the counter; every substitution rejected; and **six different failure causes producing one byte-identical error**, which is the property the unauthenticated decoder lacks |
 | `src/rankct.test.ts` | 8 | The branchless unranking enumerating four languages **identically to `rank.ts` over entire slices**, plus a Proxy-instrumented count showing its run-loop iterations do not vary with the secret index — and that the original's *do*, so the control half of the test cannot pass for the wrong reason |
-| `src/handshake.test.ts` | 16 | Both sides deriving one root from public keys alone, on **both suites**; a watcher with both public keys deriving something else; every exchange fresh; cross-suite keys refused by length; and the transcript sorted so the two sides build it identically |
+| `src/handshake.test.ts` | 16 | Both sides deriving one root while sending only public keys, on **both suites**; a watcher with both public keys deriving something else; every exchange fresh; cross-suite keys refused by length; and the transcript sorted so the two sides build it identically |
 | `src/frag.test.ts` | 14 | The plan being **tight** — the claimed fragment count holds the blob and one fewer would not — across four capacities, three tag sizes and four message lengths; a 16-byte message with a 128-bit tag needing exactly 12 phone numbers; and tampering, reordering or dropping any single fragment failing the whole message |
 | `src/replay.test.ts` | 8 | Out-of-order arrivals accepted once and only once; anything past the window floor refused as too old; **a jump past the window emptying the bitmap** rather than wrapping stale bits into false freshness |
 | `src/share.test.ts` | 9 | Round-tripping regex metacharacters through the fragment, dropping unknown and oversized keys, surviving eleven hostile fragments without throwing, and refusing to write a URL containing key material — including a passphrase with a space, which an earlier `decodeURIComponent`-based check let through |

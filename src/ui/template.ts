@@ -9,6 +9,9 @@ export const FORMAT_WARD_URL = "https://systemslibrarian.github.io/crypto-lab-fo
 export interface Preset {
   id: string;
   label: string;
+  /** How a sentence names one string in this format, and several of them. */
+  one: string;
+  many: string;
   pattern: string;
   /** The n this preset is naturally read at. */
   n: number;
@@ -27,6 +30,8 @@ export const PRESETS: Preset[] = [
   {
     id: "phone",
     label: "Phone number",
+    one: "a phone number",
+    many: "phone numbers",
     pattern: "\\(\\d{3}\\) \\d{3}-\\d{4}",
     n: 14,
     bits: 33,
@@ -35,6 +40,8 @@ export const PRESETS: Preset[] = [
   {
     id: "ipv4",
     label: "IPv4 dotted quad",
+    one: "an IPv4 address",
+    many: "IPv4 addresses",
     pattern: "\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}",
     n: 15,
     bits: 39,
@@ -43,6 +50,8 @@ export const PRESETS: Preset[] = [
   {
     id: "base64",
     label: "Base64 block",
+    one: "a Base64 block",
+    many: "Base64 blocks",
     pattern: "[A-Za-z0-9+/]{64}",
     n: 64,
     bits: 384,
@@ -51,12 +60,28 @@ export const PRESETS: Preset[] = [
   {
     id: "hex",
     label: "Hex string",
+    one: "a hex string",
+    many: "hex strings",
     pattern: "[0-9a-f]{32}",
     n: 32,
     bits: 128,
     note: "Exactly 128 bits — the size of an MD5 digest, a UUID, or an AES block, which is what makes it plausible in a log line."
   }
 ];
+
+/** The names for a pattern: the preset's own, or neutral ones for a custom pattern. */
+export function formatNames(pattern: string): { one: string; many: string } {
+  return (
+    PRESETS.find((p) => p.pattern === pattern) ?? {
+      one: "a string in this format",
+      many: "strings in this format"
+    }
+  );
+}
+
+/** Under the fragments, until a run says how many strings it really made. */
+export const FRAG_HINT =
+  "A long message becomes several strings in a row, and that is itself a traffic-analysis signal. FTE does not address it, and fragmenting does not fix it.";
 
 export function template(): string {
   const presetOptions = PRESETS.map(
@@ -110,8 +135,8 @@ export function template(): string {
         <h2 id="quick-heading">Hide a message in a phone number</h2>
         <p class="quick-lede">
           Type something short, pick a passphrase, press the button. What comes back is real
-          AES-CTR ciphertext wearing a phone number, and the rule below it is the kind a DPI
-          middlebox runs.
+          AES-CTR ciphertext in the form of the selected format, and the rule below it is the kind
+          a DPI middlebox runs.
         </p>
 
         <div class="quick-grid">
@@ -904,10 +929,7 @@ export function template(): string {
         </p>
         <h4>On the wire</h4>
         <output id="frag-out" class="mono-out is-empty" for="frag-seal frag-message">Nothing sealed yet.</output>
-        <p class="hint">
-          Twelve phone numbers in a row is itself a traffic-analysis signal &mdash; which is exactly
-          the limitation FTE does not address, and fragmenting does not fix.
-        </p>
+        <p class="hint" id="frag-hint">${FRAG_HINT}</p>
 
         <h3>Freshness</h3>
         <p>

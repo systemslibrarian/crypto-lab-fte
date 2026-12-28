@@ -64,7 +64,7 @@ import {
 import { assertNoSecrets, decodeState, encodeState } from "../share.ts";
 import { CurveInput, WalkInput, renderCurve, renderWalk, walkReadout } from "./charts.ts";
 import { TOUR } from "./tour.ts";
-import { PRESETS, template } from "./template.ts";
+import { FRAG_HINT, PRESETS, formatNames, template } from "./template.ts";
 
 const COUNT_ROWS = 20;
 const GRAPH_STATE_CAP = 64;
@@ -93,6 +93,8 @@ interface State {
   /** Root from the key exchange, when one has been run. */
   handshakeRoot: Uint8Array | null;
   lastFragments: SealedFragments | null;
+  /** `pattern|n` the fragments were sealed under. See `retireStaleFragments`. */
+  lastFragmentsSignature: string | null;
   /** The receiver's freshness window for the fragment demo. */
   replayWindow: ReplayWindow;
 }
@@ -112,6 +114,7 @@ const state: State = {
   lastSeal: null,
   handshakeRoot: null,
   lastFragments: null,
+  lastFragmentsSignature: null,
   replayWindow: createWindow()
 };
 
@@ -438,6 +441,7 @@ function clampToTableBudget(format: CompiledFormat, candidate: number): number {
  * itself grew into, because the signature is recorded from the result.
  */
 function retireStaleResults(): void {
+  retireStaleFragments();
   if (state.lastEncode === null || state.format === null) return;
   const signature = `${state.format.pattern}|${state.n}`;
   if (signature === state.lastEncodeSignature) return;
@@ -476,8 +480,30 @@ function retireStaleResults(): void {
   );
 }
 
+/** The same rule for sealed fragments: they belong to the format they were sealed under. */
+function retireStaleFragments(): void {
+  if (state.lastFragments === null || state.format === null) return;
+  if (`${state.format.pattern}|${state.n}` === state.lastFragmentsSignature) return;
+  state.lastFragments = null;
+  state.lastFragmentsSignature = null;
+  setOutput("frag-out", "Nothing sealed yet.", true);
+  renderFragHint();
+  const removed = "The format changed, so the old fragments were removed. Seal the message again.";
+  setStatus("frag-status", "idle", removed);
+  setStatus("replay-status", "idle", removed);
+}
+
+/** The labels that name what the selected format produces. */
+function renderFormatNames(): void {
+  if (!state.format) return;
+  const { one, many } = formatNames(state.format.pattern);
+  $("quick-heading").textContent = `Hide a message in ${one}`;
+  $("frag-seal").textContent = `Seal into ${many}`;
+}
+
 function afterCompile(): void {
   retireStaleResults();
+  renderFormatNames();
   renderFormat();
   renderGraph();
   renderCounts();
@@ -578,6 +604,7 @@ async function runEncode(): Promise<void> {
       ($("length") as HTMLInputElement).value = String(result.n);
       renderFormat();
       renderCounts();
+      retireStaleFragments();
       setStatus(
         "encode-status",
         "ok",
@@ -1745,7 +1772,7 @@ async function runHandshake(): Promise<void> {
 
     state.handshakeRoot = match ? a.root : null;
     $("hs-verdict").textContent = match
-      ? `Both sides derived the same root from public keys alone — nothing secret crossed the channel. Suite: ${suite}, ${suite === "X25519" ? 32 : 65}-byte public keys. The fragments below now use this root instead of a passphrase.`
+      ? `Each side combined its own private key with the other side's public key, and both got the same root. Only the public keys were sent: nothing secret crossed the channel. Suite: ${suite}, ${suite === "X25519" ? 32 : 65}-byte public keys. The fragments below now use this root instead of a passphrase.`
       : "The two roots differ, which should be impossible. Do not trust this exchange.";
     setStatus(
       "hs-status",
@@ -1783,9 +1810,21 @@ function renderFragPlan(): void {
     : (p.reason ?? "This message cannot be fragmented into this format.");
 }
 
+/** What the run on screen gives away. The count comes from the fragments that were sealed. */
+function renderFragHint(count = 0, pattern = ""): void {
+  const { one, many } = formatNames(pattern);
+  $("frag-hint").textContent =
+    count === 0
+      ? FRAG_HINT
+      : count === 1
+        ? `This message fits in ${one}, so there is no run of strings to notice. Its length and timing can still give it away.`
+        : `${count} ${many} in a row is itself a traffic-analysis signal. FTE does not address it, and fragmenting does not fix it.`;
+}
+
 async function runFragSeal(): Promise<void> {
   const format = state.format;
   if (!format) return;
+  const signature = `${format.pattern}|${state.n}`;
   const button = $("frag-seal") as HTMLButtonElement;
   button.disabled = true;
   setStatus("frag-status", "working", "Sealing…");
@@ -1799,8 +1838,10 @@ async function runFragSeal(): Promise<void> {
       tagBytes: currentTagBytes()
     });
     state.lastFragments = sealed;
+    state.lastFragmentsSignature = signature;
     state.replayWindow = createWindow();
     setOutput("frag-out", sealed.strings.join("\n"), false);
+    renderFragHint(sealed.strings.length, format.pattern);
     setStatus(
       "frag-status",
       "ok",
@@ -1808,9 +1849,13 @@ async function runFragSeal(): Promise<void> {
     );
     setStatus("replay-status", "idle", "Fresh window. Open the fragments, then try again.");
     $("replay-window").textContent = describeWindow(state.replayWindow);
+    // The format can change while the keys are being derived.
+    retireStaleFragments();
   } catch (error) {
     state.lastFragments = null;
+    state.lastFragmentsSignature = null;
     setOutput("frag-out", "Nothing sealed.", true);
+    renderFragHint();
     setStatus("frag-status", "error", (error as Error).message);
   } finally {
     button.disabled = false;
@@ -1869,7 +1914,7 @@ async function runFragTamper(): Promise<void> {
     setStatus(
       "frag-status",
       "ok",
-      `Replaced fragment ${at + 1} of ${sealed.strings.length} with a different valid ${state.format?.pattern === PRESETS[0].pattern ? "phone number" : "member of the format"} — refused. One tag covers the whole message, so tampering with any single piece fails all of it.`
+      `Replaced fragment ${at + 1} of ${sealed.strings.length} with ${formatNames(format.pattern).one} that is valid but different — refused. One tag covers the whole message, so tampering with any single piece fails all of it.`
     );
   }
 }
@@ -1895,6 +1940,7 @@ function debounce(fn: () => void, ms: number): () => void {
 async function runQuickEncode(): Promise<void> {
   const message = ($("quick-message") as HTMLInputElement).value;
   const passphrase = ($("quick-passphrase") as HTMLInputElement).value;
+  const pattern = state.format?.pattern ?? "";
   if (passphrase.length === 0) {
     setStatus("quick-status", "error", "A passphrase is required.");
     return;
@@ -1922,7 +1968,7 @@ async function runQuickEncode(): Promise<void> {
     setStatus(
       "quick-status",
       "ok",
-      `That is ${result.trace.messageBytes} byte${result.trace.messageBytes === 1 ? "" : "s"} of AES-CTR ciphertext wearing a phone number. ${verdict}`
+      `That is ${result.trace.messageBytes} byte${result.trace.messageBytes === 1 ? "" : "s"} of AES-CTR ciphertext in the form of ${formatNames(pattern).one}. ${verdict}`
     );
   } finally {
     button.disabled = state.format === null;

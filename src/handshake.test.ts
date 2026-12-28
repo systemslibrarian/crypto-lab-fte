@@ -11,7 +11,7 @@ describe("key agreement", () => {
 
   for (const suite of SUITES) {
     describe(suite, () => {
-      it("both sides derive the same root from public keys alone", async () => {
+      it("both sides derive the same root while sending only public keys", async () => {
         const alice = await generateIdentity(suite);
         const bob = await generateIdentity(suite);
 

@@ -955,6 +955,16 @@ test.describe('the hero encoder cannot disagree with the panel below it', () => 
 
     const pattern = await page.inputValue('#pattern');
     expect(new RegExp(`^(?:${pattern})$`).test(hero), hero).toBe(true);
+
+    // The labels name the format in use, not always a phone number.
+    await expect(page.locator('#quick-heading')).toHaveText('Hide a message in a phone number');
+    await expect(page.locator('#quick-status-text')).toContainText('ciphertext in the form of a phone number.');
+    await page.selectOption('#preset', 'base64');
+    await expect(page.locator('#quick-heading')).toHaveText('Hide a message in a Base64 block');
+    await page.click('#quick-run');
+    await settleStatus(page, 'quick-status');
+    await expect(page.locator('#quick-status-text')).toContainText('ciphertext in the form of a Base64 block.');
+    expect(await text(page, 'quick-out')).toMatch(new RegExp(`^(?:${await page.inputValue('#pattern')})$`));
   });
 });
 
@@ -1290,6 +1300,8 @@ test.describe('the key exchange derives a shared root without sending one', () =
     expect(rows[0].root).toBe(rows[1].root);
     expect(rows[0].root).not.toBe(rows[0].pub);
     await expect(page.locator('#hs-verdict')).toContainText('nothing secret crossed the channel');
+    // Public keys alone would give the watcher the root too.
+    await expect(page.locator('#hs-verdict')).toContainText('its own private key');
   });
 
   test('a fresh exchange gives a fresh root every time', async ({ page }) => {
@@ -1355,6 +1367,32 @@ test.describe('fragments carry what one string cannot', () => {
     await settleStatus(page, 'frag-status');
     const wire = (await text(page, 'frag-out')).split('\n').filter((s) => s.trim());
     expect(wire).toHaveLength(Number(planned![1]));
+    // The labels name this format, and the warning counts the strings of this run.
+    await expect(page.locator('#frag-seal')).toHaveText('Seal into phone numbers');
+    await expect(page.locator('#frag-hint')).toContainText(
+      `${wire.length} phone numbers in a row is itself a traffic-analysis signal.`
+    );
+
+    // Those strings belong to the phone format. Another format removes them and says so.
+    await page.selectOption('#preset', 'base64');
+    await expect(page.locator('#frag-seal')).toHaveText('Seal into Base64 blocks');
+    await expect(page.locator('#frag-out')).toHaveText('Nothing sealed yet.');
+    await expect(page.locator('#frag-status-text')).toContainText('the old fragments were removed');
+    await expect(page.locator('#replay-status-text')).toContainText('the old fragments were removed');
+    await expect(page.locator('#frag-hint')).toContainText('A long message becomes several strings in a row');
+    await page.click('#frag-open');
+    await expect(page.locator('#frag-status-text')).toHaveText('Seal something first.');
+
+    // The same message fits in one Base64 block, so there is no run of strings to warn about.
+    expect(await text(page, 'frag-plan')).toContain('that is 1 string.');
+    await page.click('#frag-seal');
+    await settleStatus(page, 'frag-status');
+    expect((await text(page, 'frag-out')).split('\n').filter((s) => s.trim())).toHaveLength(1);
+    await expect(page.locator('#frag-hint')).toContainText('This message fits in a Base64 block');
+
+    // Selecting the same format again changes nothing, so the fragments stay.
+    await page.locator('#preset').dispatchEvent('change');
+    await expect(page.locator('#frag-status-text')).toContainText('1 string, one tag over all of them');
   });
 
   test('tampering with one fragment fails the whole message', async ({ page }) => {
