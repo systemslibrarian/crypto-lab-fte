@@ -965,6 +965,10 @@ test.describe('the hero encoder cannot disagree with the panel below it', () => 
     await settleStatus(page, 'quick-status');
     await expect(page.locator('#quick-status-text')).toContainText('ciphertext in the form of a Base64 block.');
     expect(await text(page, 'quick-out')).toMatch(new RegExp(`^(?:${await page.inputValue('#pattern')})$`));
+    // The pattern allows parts above 255, so its strings are quads, not all addresses.
+    await page.selectOption('#preset', 'ipv4');
+    await expect(page.locator('#quick-heading')).toHaveText('Hide a message in a dotted quad');
+    await expect(page.locator('#frag-seal')).toHaveText('Seal into dotted quads');
   });
 });
 
@@ -1360,6 +1364,12 @@ test.describe('fragments carry what one string cannot', () => {
   test('the plan states a fragment count the seal then produces', async ({ page }) => {
     await boot(page);
     await page.fill('#frag-message', 'a longer message to spread out');
+    // The plan follows the length field too, not only the pattern and the message.
+    const plan = await text(page, 'frag-plan');
+    await page.fill('#length', '13');
+    await expect(page.locator('#frag-plan')).not.toHaveText(plan);
+    await page.fill('#length', '14');
+    await expect(page.locator('#frag-plan')).toHaveText(plan);
     const planned = /that is (\d+) strings/.exec(await text(page, 'frag-plan'));
     expect(planned, await text(page, 'frag-plan')).not.toBeNull();
 

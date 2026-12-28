@@ -521,7 +521,7 @@ contrast audit against a checked-in baseline, and a horizontal-overflow check fo
 reflow. Uncaught page errors fail the run. Nothing is injected into the page and no disclosure is
 opened from script, so the rendering that is scanned is the rendering a reader actually gets.
 
-**Claims suite.** `e2e/claims.spec.ts` (`npm run test:e2e`) runs **65 tests** asking a different
+**Claims suite.** `e2e/claims.spec.ts` (`npm run test:e2e`) runs **67 tests** asking a different
 question from the unit tests: does the page tell the truth about what it computed? The rule that
 makes them worth anything is that each compares two values the *page* printed, or re-derives a
 claim from the page's own inputs by a different route than the source takes. The independent

@@ -40,8 +40,8 @@ export const PRESETS: Preset[] = [
   {
     id: "ipv4",
     label: "IPv4 dotted quad",
-    one: "an IPv4 address",
-    many: "IPv4 addresses",
+    one: "a dotted quad",
+    many: "dotted quads",
     pattern: "\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}",
     n: 15,
     bits: 39,

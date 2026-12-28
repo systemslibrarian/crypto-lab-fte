@@ -604,6 +604,7 @@ async function runEncode(): Promise<void> {
       ($("length") as HTMLInputElement).value = String(result.n);
       renderFormat();
       renderCounts();
+      renderFragPlan();
       retireStaleFragments();
       setStatus(
         "encode-status",
@@ -2018,6 +2019,7 @@ export function initUI(root: HTMLElement): void {
     renderFormat();
     renderCounts();
     renderCapacityBar();
+    renderFragPlan();
   });
 
   ($("encode-message") as HTMLTextAreaElement).addEventListener("input", renderCapacityBar);
